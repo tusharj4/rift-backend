@@ -1,0 +1,455 @@
+Rift: Complete Project Blueprint
+Version: 1.0
+Date: August 30, 2025
+Author: Gemini
+Project: A scalable, aesthetic C2C social marketplace for the Indian market.
+Part 1: Business Requirement Document (BRD)
+1.1. Executive Summary
+Rift is a mobile-first, aesthetically driven C2C (consumer-to-consumer) social marketplace
+designed for the modern Indian user. It aims to be the leading platform for buying and selling
+unique, pre-loved, and independent fashion, accessories, and lifestyle goods. Unlike cluttered
+and purely transactional marketplaces, Rift will focus on community, discovery, and personal
+style, creating a visually appealing and intuitive user experience. The platform will empower a
+new generation of Indian entrepreneurs and conscious consumers, fostering a culture of
+sustainable fashion and individual expression.
+1.2. Project Vision & Mission
+●
+Vision: To become India's most loved and trusted social marketplace for discovering and
+trading unique style.
+●
+Mission: To build a scalable, beautiful, and user-friendly platform that empowers Indians
+to monetize their closets, discover unique items, and connect with a like-minded
+community, promoting a more sustainable and expressive fashion ecosystem.
+1.3. Target Audience & User Personas
+Our primary market is style-conscious Indians aged 16-35, who are digitally native and active
+on social media.
+●
+Persona 1: The Side-Hustler Seller (Ananya, 21, College Student, Mumbai)
+○
+Goals: Monetize her closet, build a personal brand/following.
+○
+Pain Points: Existing platforms are clunky, have high fees, and lack a sense of
+community or style.
+●
+Persona 2: The Conscious Buyer (Rohan, 28, Graphic Designer, Bengaluru)
+○
+Goals: Find unique, pre-loved designer or indie items at a good price. Support
+sustainable practices.
+○
+Pain Points: Sifting through thousands of low-quality listings. Lack of trust in sellers.
+●
+Persona 3: The Indie Brand Owner (Priya, 30, Small Business Owner, Jaipur)
+○
+Goals: Reach a larger, relevant audience. Streamline her sales and operations.
+○
+Pain Points: Instagram DMs are inefficient for business. High commission rates on
+other platforms.
+1.4. Functional Requirements (MVP & Phase 2)
+MVP (Must-Have)
+●
+F-001: User Onboarding & Profile: Simple sign-up/login. Profiles with bio, picture, and
+item gallery.
+●
+F-002: Listing Creation: Intuitive multi-image/video upload with a simple form.
+●
+F-003: Feed & Discovery: Aesthetic, algorithm-driven "For You" and "Following" feeds.
+●
+F-004: Search & Filter: Robust search with filters for category, brand, size, color, price,
+etc.
+●
+F-005: In-App Messaging: Real-time chat between buyers and sellers.
+●
+F-006: Integrated Payments: Secure UPI, Card, and Wallet payments via an escrow
+system.
+●
+F-007: Order Management: Dashboards for buyers and sellers to track order status.
+●
+F-008: Integrated Logistics: Partnership with services like Shiprocket for easy label
+generation and tracking.
+●
+F-009: Ratings & Reviews: Two-way rating system to build community trust.
+●
+F-010: Push Notifications: Alerts for messages, offers, sales, and order updates.
+Post-MVP (Phase 2)
+●
+F-011: "Make an Offer" System: Allow price negotiation.
+●
+F-012: Video Listings: Enhance product showcases with short video clips.
+●
+F-013: Saved Searches & Alerts: Notify users of new items matching their criteria.
+●
+F-014: Community Features: Curated style edits, trend reports, and seller spotlights.
+1.5. Non-Functional Requirements
+●
+Performance: App load time < 3 seconds. API response times < 200ms.
+●
+Scalability: Architecture must support scaling to 1M+ users without major
+re-engineering.
+●
+Security: Secure handling of user data, KYC, and PCI DSS compliance for payments.
+●
+Usability: Minimalistic, intuitive, and aesthetically pleasing UI/UX.
+●
+Reliability: 99.9% uptime for all critical services.
+●
+Localization: Support for major Indian languages and pricing in INR (₹).
+1.6. Monetization Model
+●
+Commission Fee: A flat 10% commission on each successful transaction.
+●
+Featured Listings (Future): Allow sellers to pay a fee to boost visibility.
+●
+Brand Partnerships (Future): Collaborate with Indian brands for sponsored drops.
+Part 2: Infrastructure, Build Plan & Prompts
+2.1. High-Level Infrastructure Layout
+We will use a modern, microservices-based architecture hosted on AWS for scalability and
+reliability.
+●
+Tech Stack:
+○
+Frontend (Mobile): React Native
+○
+Backend (Microservices): Node.js with NestJS (TypeScript)
+○
+Databases: PostgreSQL (Transactional), MongoDB (Flexible Data)
+○
+Search: Elasticsearch (AWS OpenSearch Service)
+○
+Storage: AWS S3
+○
+Containerization: Docker & Kubernetes (AWS EKS)
+●
+Architecture Flow:
+Client App -> API Gateway -> Microservices (Auth, Users, Listings, Orders, Search, Chat)
+-> Dedicated Databases
+●
+Key Integrations:
+○
+Payment Gateway: Razorpay / PayU
+○
+Logistics Aggregator: Shiprocket / Delhivery API
+○
+Analytics: CleverTap / Mixpanel
+2.2. Item-by-Item Build Plan & Engineering Prompts
+This is a phased approach to building the platform, complete with detailed prompts for an
+engineering team or AI coding assistant.
+Phase 1: The Core Foundation (Backend First)
+Item 1: Authentication Service
+●
+Objective: Handle user registration, login, and secure session management using JWT.
+●
+Prompt:
+You are a senior backend developer. Build an Authentication microservice using Node.js
+and NestJS.
+**Technology:** NestJS, TypeScript, PostgreSQL, bcrypt, JWT.
+**Database Schema (Users Table):**
+-
+`id` (UUID, PK),
+`
+email` (String, unique),
+`
+mobile
+_
+number
+` (String, unique),
+`
+password
+_
+hash` (String),
+`
+created
+_
+at` (Timestamp).
+**API Endpoints:**
+1.
+`POST /auth/register
+` (Body: { email, password }) - Creates user, returns JWT.
+2.
+`POST /auth/login
+` (Body: { email, password }) - Verifies credentials, returns JWT.
+3.
+`GET /auth/me
+` (Protected) - Validates JWT, returns user info.
+Provide the complete code structure, including the module, controller, service, TypeORM
+entity, and DTO validation pipes.
+Item 2: User Profile Service
+●
+Objective: Manage public and private user profile data.
+●
+Prompt:
+Build a User Profile microservice in NestJS and PostgreSQL.
+**Database Schema (Profiles Table):**
+-
+`id` (UUID, PK),
+`
+user
+_
+id` (UUID, FK to Users, unique),
+`
+username
+` (String, unique),
+`bio
+`
+(Text),
+`
+profile
+_
+image
+_
+url` (String).
+**API Endpoints:**
+1.
+`POST /profiles
+` (Internal) - Creates a profile shell after registration.
+2.
+`GET /profiles/:username
+`
+- Fetches a public user profile.
+3.
+`PUT /profiles/me
+` (Protected) - Allows an authenticated user to update their own
+profile.
+Generate the complete NestJS module, controller, service, and TypeORM entity.
+Item 3: Listing Service & Image Handling
+●
+Objective: Manage product listings and handle image uploads securely to AWS S3.
+●
+Prompt:
+Create a Listing microservice using NestJS, MongoDB, and AWS S3 for image storage.
+**Technology:** NestJS, TypeScript, MongoDB (Mongoose), AWS S3.
+**Database Schema (Listings Collection):**
+-
+`
+_
+id`
+,
+`
+seller
+_
+id`
+,
+`title
+`
+,
+`description
+`
+,
+`
+price
+` (Integer, in paise),
+`
+category
+`
+,
+`
+condition
+`
+(Enum),
+`image
+_
+urls
+` (Array of Strings),
+`
+status
+` (Enum: ['Available'
+,
+'Sold']).
+**API Endpoints & Logic:**
+1.
+`POST /listings/presigned-url` (Protected) - Generates a secure, pre-signed URL for
+direct client-to-S3 image upload.
+2.
+`POST /listings
+` (Protected) - Creates a new listing document in MongoDB after images
+are uploaded.
+3.
+`GET /listings/:id`
+- Fetches a single listing.
+4.
+`GET /users/:userId/listings
+`
+- Fetches all listings for a specific user.
+Provide the full NestJS code, including the Mongoose schema and service logic for
+generating S3 pre-signed URLs.
+Phase 2: Building the MVP (Frontend & Integrations)
+Item 4: Frontend Core Screens (React Native)
+●
+Objective: Build the primary user interface and connect it to the backend.
+●
+Prompt:
+You are a senior React Native developer. Build the following MVP screens for the Rift app
+using TypeScript and Zustand for state management.
+**Screens:**
+1.
+**Onboarding (Login/Register):** UI with fields to call the
+`/auth`
+endpoints. Securely
+store JWT on success.
+2.
+**Listing Creation Form:** Multi-step UI for image selection and data entry. Logic must
+first fetch pre-signed URLs, then upload images to S3, and finally post the listing data to
+our backend.
+3.
+**Feed Screen:** Infinite-scrolling grid of listings fetched from a
+`GET /listings
+`
+endpoint.
+4.
+**Listing Detail Screen:** Displays full item details from
+`GET /listings/:id`
+with a "Buy
+Now" button.
+Provide the component code for each screen, including API service calls and state
+management setup.
+Item 5: Order & Payment Service
+●
+Objective: Handle the checkout flow with Razorpay and manage order state.
+●
+Prompt:
+Build an Order microservice in NestJS and PostgreSQL, integrating with Razorpay.
+**Database Schema (Orders Table):**
+-
+`id` (UUID, PK),
+`listing_
+id`
+,
+`buyer
+_
+id`
+,
+`
+seller
+_
+id`
+,
+`
+amount` (Integer),
+`
+status
+` (Enum:
+['PENDING'
+,
+'PAID'
+,
+'SHIPPED'
+,
+'DELIVERED']),
+`
+razorpay_
+order
+_
+id`
+,
+`
+shipping_
+address
+`
+(JSONB).
+**API Endpoints & Flow:**
+1.
+`POST /orders/initiate
+` (Protected) - Creates a
+`PENDING`
+order, calls Razorpay to
+create a payment order, and returns
+`
+razorpay_
+order
+_
+id` to the client.
+2.
+`POST /orders/verify-payment`
+- A webhook endpoint for Razorpay. Verifies the
+payment signature. On success, updates order status to
+`PAID`
+and the corresponding
+listing to
+`SOLD`
+.
+Generate the complete NestJS module, service with Razorpay SDK integration, and
+TypeORM entity.
+Phase 3: Scaling, Intelligence & Polish
+Item 6: Search & Discovery Service
+●
+Objective: Implement powerful, fast search and filtering using Elasticsearch.
+●
+Prompt:
+Create a Search microservice using NestJS and Elasticsearch (AWS OpenSearch).
+**Logic:**
+-
+**Data Syncing:** Use a message queue (SQS). The Listing Service publishes
+`listing.created`
+or
+`listing.updated`
+events. The Search Service subscribes to these
+events and indexes the data into an Elasticsearch `listings
+` index.
+-
+**Index Mapping:** Define an Elasticsearch mapping for the
+`listings
+` index with
+appropriate analyzers for text fields to enable fuzzy matching.
+**API Endpoint:**
+1.
+`GET /search` (Query Params:
+`
+q
+`
+,
+`
+category
+`
+,
+`
+min
+_price
+`
+,
+`
+max
+_price
+`
+,
+`
+sort`) -
+Constructs a dynamic Elasticsearch query based on the parameters and returns a
+paginated list of results.
+Provide the NestJS code for the controller/service, the Elasticsearch index mapping, and
+the logic for consuming messages from the queue.
+Part 3: Marketing & Go-to-Market Strategy
+3.1. Targeted Marketing Prompts for LLM Content Generation
+Prompt 1: Targeting "The Side-Hustler Seller" (Ananya on Instagram)
+●
+LLM Persona: A savvy, trend-aware social media marketer for a new fashion app. Tone:
+encouraging, aspirational, informal. Use emojis and relevant hashtags.
+●
+Prompt: "Create 3 Instagram Reel concepts to convince young Indian fashion lovers to
+sell on Rift. The core message is 'Your Closet is Your New Side-Hustle.
+' Focus on a 'Closet
+Flip' transformation, a 'Style Story' seller spotlight, and an 'Aesthetic Listing' tutorial.
+Emphasize ease of use, earning potential, and the stylish community. Use hashtags like
+#ThriftIndia #SustainableFashionIndia #SideHustleIndia #RiftApp.
+"
+Prompt 2: Targeting "The Conscious Buyer" (Rohan via Blog Content)
+●
+LLM Persona: A content strategist for a sustainable fashion brand. Tone: calm,
+informative, sophisticated.
+●
+Prompt: "Write a blog post titled 'Beyond the Trend: 5 Reasons to Buy Pre-Loved on Rift.
+'
+Target conscious Indian buyers tired of fast fashion. Cover reasons like discovering
+unique gems, championing sustainability, quality over quantity, supporting the local
+circular economy, and the curated, beautiful shopping experience Rift offers. End with a
+strong call to action.
+"
+Prompt 3: Targeting "The Indie Brand Owner" (Priya via B2B Ads)
+●
+LLM Persona: A B2B marketing expert specializing in tools for small e-commerce
+businesses. Tone: professional, direct, benefit-oriented.
+●
+Prompt: "Create the ad copy for a LinkedIn or Instagram targeted ad for Indian creators
+selling fashion or jewelry. Headline: 'Stop Selling in Your DMs. Start Scaling with Rift.
+' Body
+copy should highlight pain points (tracking orders, chasing payments) and Rift's solutions
+(proper storefront, integrated payments, automated shipping, and access to a targeted
+community). Call to action: 'Apply for an early-access seller account today.
